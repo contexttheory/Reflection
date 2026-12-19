@@ -630,6 +630,7 @@ document.getElementById("run-analysis-btn").addEventListener("click", async () =
   }
   state.planDirty = false;
   renderAnalysis();
+  openStoryModal();
 });
 
 // Q&A
@@ -786,6 +787,12 @@ function openStoryModal() {
 
 document.getElementById("watch-full-story").addEventListener("click", openStoryModal);
 document.getElementById("open-story-from-themes").addEventListener("click", openStoryModal);
+document.getElementById("insights-watch-story").addEventListener("click", openStoryModal);
+document.getElementById("modal-view-insights").addEventListener("click", () => {
+  storyModal.hidden = true;
+  modalPlayer.stop();
+  document.getElementById("insights-panel").scrollIntoView({ behavior: "smooth" });
+});
 document.getElementById("modal-close").addEventListener("click", () => {
   storyModal.hidden = true;
   modalPlayer.stop();

@@ -1540,6 +1540,13 @@ button {
   margin-bottom: 20px;
 }
 
+.ws-card-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .ws-card-head h3,
 .ws-compact h3 {
   margin: 4px 0 0;
