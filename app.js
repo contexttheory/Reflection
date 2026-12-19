@@ -535,7 +535,10 @@ function renderThemesGrid() {
 
 // Drawer
 const drawerBackdrop = document.getElementById("evidence-drawer");
+let lastFocusedEl = null;
+
 function openDrawer(item, kindLabel, focusChallenge = false) {
+  lastFocusedEl = document.activeElement;
   state.activeDrawerItem = { item, kindLabel };
   document.getElementById("drawer-kind").textContent = kindLabel;
   document.getElementById("drawer-title").textContent = item.title;
@@ -555,13 +558,17 @@ function openDrawer(item, kindLabel, focusChallenge = false) {
   });
   drawerBackdrop.hidden = false;
   if (focusChallenge) document.getElementById("challenge-input").focus();
+  else document.getElementById("drawer-close").focus();
 }
 
-document.getElementById("drawer-close").addEventListener("click", () => {
+function closeDrawer() {
   drawerBackdrop.hidden = true;
-});
+  if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+}
+
+document.getElementById("drawer-close").addEventListener("click", closeDrawer);
 drawerBackdrop.addEventListener("click", e => {
-  if (e.target === drawerBackdrop) drawerBackdrop.hidden = true;
+  if (e.target === drawerBackdrop) closeDrawer();
 });
 
 document.getElementById("challenge-form").addEventListener("submit", async e => {
@@ -779,33 +786,46 @@ function syncModalThemePills() {
 }
 
 function openStoryModal() {
+  lastFocusedEl = document.activeElement;
   storyModal.hidden = false;
   modalPlayer.start(0);
   modalPlayBtn.textContent = "Pause";
+  modalPlayBtn.setAttribute("aria-label", "Pause story");
   syncModalThemePills();
+  document.getElementById("modal-close").focus();
+}
+
+function closeStoryModal() {
+  storyModal.hidden = true;
+  modalPlayer.stop();
+  if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
 }
 
 document.getElementById("watch-full-story").addEventListener("click", openStoryModal);
 document.getElementById("open-story-from-themes").addEventListener("click", openStoryModal);
 document.getElementById("insights-watch-story").addEventListener("click", openStoryModal);
 document.getElementById("modal-view-insights").addEventListener("click", () => {
-  storyModal.hidden = true;
-  modalPlayer.stop();
+  closeStoryModal();
   document.getElementById("insights-panel").scrollIntoView({ behavior: "smooth" });
 });
-document.getElementById("modal-close").addEventListener("click", () => {
-  storyModal.hidden = true;
-  modalPlayer.stop();
-});
+document.getElementById("modal-close").addEventListener("click", closeStoryModal);
 storyModal.addEventListener("click", e => {
-  if (e.target === storyModal) {
-    storyModal.hidden = true;
-    modalPlayer.stop();
-  }
+  if (e.target === storyModal) closeStoryModal();
 });
 modalPlayBtn.addEventListener("click", () => {
   const paused = modalPlayer.togglePause();
   modalPlayBtn.textContent = paused ? "Play" : "Pause";
+  modalPlayBtn.setAttribute("aria-label", paused ? "Play story" : "Pause story");
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (!storyModal.hidden) closeStoryModal();
+    if (!drawerBackdrop.hidden) closeDrawer();
+  } else if (!storyModal.hidden) {
+    if (e.key === "ArrowRight") modalPlayer.next();
+    else if (e.key === "ArrowLeft") modalPlayer.prev();
+  }
 });
 
 // Download PNG Summary Card

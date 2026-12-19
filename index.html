@@ -14,6 +14,7 @@
   <script src="./theme-init.js"></script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Floating Pill Header -->
   <header class="site-header">
     <nav class="nav-pill" aria-label="Primary">
@@ -46,7 +47,8 @@
     </nav>
   </header>
 
-  <main id="top">
+  <main id="main-content" tabindex="-1">
+    <div id="top"></div>
     <!-- Hero Section -->
     <section class="hero container">
       <div class="hero-copy">
@@ -123,11 +125,11 @@
 
         <div class="fan-card fan-center">
           <div class="hero-player" id="hero-player" role="region" aria-label="Interactive year-in-review story preview">
-            <div class="progress-bars" id="hero-progress"></div>
+            <div class="progress-bars" id="hero-progress" aria-hidden="true"></div>
             <div class="demo-badge" id="hero-story-badge">SOLO SAMPLE</div>
-            <div class="player-stage" id="hero-stage"></div>
-            <div class="player-tap-prev" id="hero-prev" title="Previous slide"></div>
-            <div class="player-tap-next" id="hero-next" title="Next slide"></div>
+            <div class="player-stage" id="hero-stage" aria-live="polite"></div>
+            <button type="button" class="player-tap-prev" id="hero-prev" aria-label="Previous story slide"></button>
+            <button type="button" class="player-tap-next" id="hero-next" aria-label="Next story slide"></button>
           </div>
         </div>
       </div>
@@ -206,7 +208,9 @@
 
           <div class="paste-box">
             <div class="paste-row">
+              <label for="paste-title" class="sr-only">Note title</label>
               <input type="text" id="paste-title" class="field-input" placeholder="Note title (e.g. Q4-journal.md)" />
+              <label for="paste-type" class="sr-only">Source type</label>
               <select id="paste-type" class="field-input field-select">
                 <option value="journal">Journal</option>
                 <option value="calendar">Calendar</option>
@@ -218,6 +222,7 @@
                 <span>Private</span>
               </label>
             </div>
+            <label for="paste-text" class="sr-only">Paste journal entries, calendar notes, or CSV rows</label>
             <textarea id="paste-text" class="field-textarea" rows="3" placeholder="Paste journal entries, calendar notes, or CSV rows... Use [PRIVATE]...[/PRIVATE] or #private for inline redaction."></textarea>
             <div class="paste-actions">
               <button type="button" class="btn btn-ghost btn-sm" id="add-paste-btn">Add note</button>
@@ -233,8 +238,9 @@
 
         <div class="ws-run-bar">
           <div class="api-key-wrap">
+            <label for="gemini-key-input" class="sr-only">Optional Gemini API key (session only)</label>
             <input type="password" id="gemini-key-input" class="field-input field-key" placeholder="Optional Gemini API key (session only)" autocomplete="off" />
-            <span class="mode-pill" id="mode-pill">Demo Mode ready</span>
+            <span class="mode-pill" id="mode-pill" role="status" aria-live="polite">Demo Mode ready</span>
           </div>
           <button type="button" class="btn btn-primary" id="run-analysis-btn">
             <span id="run-analysis-label">Analyze my year</span>
@@ -243,7 +249,7 @@
             </svg>
           </button>
         </div>
-        <div class="pipeline-status" id="pipeline-status" hidden></div>
+        <div class="pipeline-status" id="pipeline-status" role="status" aria-live="polite" hidden></div>
       </div>
 
       <!-- Step 2: Coverage & Insights -->
@@ -295,8 +301,9 @@
           <span class="ws-step-tag">Step 3 · Ask &amp; Challenge</span>
           <h3>Interrogate your year</h3>
           <p class="ws-muted">Ask a grounded follow-up question, or challenge any pattern/blind spot above to reshape it.</p>
-          <div class="qa-thread" id="qa-thread"></div>
+          <div class="qa-thread" id="qa-thread" aria-live="polite"></div>
           <form class="qa-form" id="qa-form">
+            <label for="qa-input" class="sr-only">Ask a question about your year</label>
             <input type="text" id="qa-input" class="field-input" placeholder="e.g. Why did March and October cause burnout?" />
             <button type="submit" class="btn btn-primary btn-sm">Ask</button>
           </form>
@@ -325,7 +332,7 @@
       </div>
 
       <div class="privacy-audit-bar">
-        <span class="privacy-shield" id="privacy-audit-badge">0 bytes of private data sent · 1 private source excluded</span>
+        <span class="privacy-shield" id="privacy-audit-badge" role="status" aria-live="polite">0 bytes of private data sent · 1 private source excluded</span>
         <div class="story-bar-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="open-story-from-themes">Watch full story</button>
           <button type="button" class="btn btn-primary btn-sm" id="download-card-btn">Download summary card (PNG)</button>
@@ -390,11 +397,11 @@
         </div>
       </div>
       <div class="modal-phone-frame">
-        <div class="progress-bars" id="modal-progress"></div>
+        <div class="progress-bars" id="modal-progress" aria-hidden="true"></div>
         <div class="demo-badge" id="modal-story-badge">PRIVACY FILTERED</div>
-        <div class="player-stage" id="modal-stage"></div>
-        <div class="player-tap-prev" id="modal-prev" title="Previous slide"></div>
-        <div class="player-tap-next" id="modal-next" title="Next slide"></div>
+        <div class="player-stage" id="modal-stage" aria-live="polite"></div>
+        <button type="button" class="player-tap-prev" id="modal-prev" aria-label="Previous story slide"></button>
+        <button type="button" class="player-tap-next" id="modal-next" aria-label="Next story slide"></button>
       </div>
     </div>
   </div>
@@ -415,7 +422,7 @@
         <div class="quotes-list" id="drawer-quotes"></div>
       </div>
       <form class="drawer-section" id="challenge-form">
-        <h4>Challenge or Reshape</h4>
+        <label for="challenge-input"><h4>Challenge or Reshape</h4></label>
         <textarea id="challenge-input" class="field-textarea" rows="3" placeholder="Push back or add context (e.g. 'October wasn't burnout—it was a deliberate sprint before travel')"></textarea>
         <button type="submit" class="btn btn-primary btn-sm" id="challenge-submit">Reshape conclusion</button>
       </form>
