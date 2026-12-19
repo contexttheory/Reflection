@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 
 ROOT_DIR = Path(__file__).resolve().parent
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.8-flash"
 GEMINI_URL = (
     f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
 )
