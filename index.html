@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reflection — GenAI Year-in-Review Analyst</title>
+  <meta name="description" content="A GenAI-powered assistant that turns a person's or team's year into honest, evidence-backed reflection—uncovering patterns, turning points, blind spots, a 90-day plan, and a privacy-safe 7-theme story." />
+  <link rel="icon" href="./assets/icon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Floating Pill Header -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary">
+      <a class="brand-logo" href="#top" aria-label="Reflection Analyst home">
+        <span class="brand-word">reflection</span>
+        <svg class="brand-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+        </svg>
+      </a>
+
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#workspace">Analyst</a>
+        <a href="#themes">Themes</a>
+        <a href="#faqs">FAQs</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a href="#workspace" class="btn btn-primary btn-sm">Analyze your year</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="season-pill">GenAI year-in-review analyst</div>
+        <h1 class="hero-title">Turn your year into honest reflection</h1>
+        <p class="hero-subtitle">
+          Drop in your journals, notes, calendar (.ics), and CSVs. Reflection uncovers patterns, turning points, and blind spots—with verbatim quotes, a 90-day plan, and a privacy-safe 7-theme story.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#workspace" class="btn btn-primary">
+            <span>Analyze your year</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <button type="button" class="btn btn-ghost" id="watch-full-story">
+            Watch a full story
+          </button>
+        </div>
+
+        <ul class="hero-checks">
+          <li>
+            <span class="check-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+            </span>
+            Journals, .ics, CSV &amp; JSON
+          </li>
+          <li>
+            <span class="check-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+            </span>
+            Verbatim quote citations
+          </li>
+          <li>
+            <span class="check-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+            </span>
+            Private notes stay private
+          </li>
+        </ul>
+      </div>
+
+      <!-- Fanned 3-Card Hero Showcase -->
+      <div class="hero-showcase" id="hero-showcase">
+        <div class="fan-card fan-left" aria-hidden="true">
+          <div class="story-card theme-paper">
+            <div class="paper-card-inner">
+              <div class="paper-top-row">
+                <span class="moss-brand"><span class="moss-mark">Y</span>Solo 2026</span>
+              </div>
+              <div class="paper-title">Your<br />2026</div>
+              <div class="paper-bottom-tag">EVIDENCE-BACKED · NO. 2026</div>
+              <div class="paper-mini-grid">
+                <div><span>DEEP WORK</span><strong>395h</strong></div>
+                <div><span>WORKOUTS</span><strong>101</strong></div>
+                <div><span>TURNING PT</span><strong>April</strong></div>
+                <div><span>ARCHETYPE</span><strong>Builder</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fan-card fan-right" aria-hidden="true">
+          <div class="story-card theme-glow">
+            <div class="glow-blob glow-blob-1"></div>
+            <div class="glow-blob glow-blob-2"></div>
+            <div class="glow-ring"></div>
+            <div class="glow-pill">Year in review</div>
+            <div class="glow-big-year">26</div>
+            <div class="glow-sub">Patterns &amp; blind spots.</div>
+          </div>
+        </div>
+
+        <div class="fan-card fan-center">
+          <div class="hero-player" id="hero-player" role="region" aria-label="Interactive year-in-review story preview">
+            <div class="progress-bars" id="hero-progress"></div>
+            <div class="demo-badge" id="hero-story-badge">SOLO SAMPLE</div>
+            <div class="player-stage" id="hero-stage"></div>
+            <div class="player-tap-prev" id="hero-prev" title="Previous slide"></div>
+            <div class="player-tap-next" id="hero-next" title="Next slide"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section container" id="how-it-works">
+      <div class="section-header">
+        <p class="eyebrow">How it works</p>
+        <h2 class="section-title">From raw journals, calendars, and CSVs to honest clarity</h2>
+      </div>
+
+      <div class="three-col-cards">
+        <article class="bento-card">
+          <div class="bento-heading">
+            <svg class="bento-icon icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M3 9h18M9 21V9" />
+            </svg>
+            <h3>Bring any year-end artifact</h3>
+          </div>
+          <p>Drop in markdown journals, text notes, calendar exports (.ics), habit/expense spreadsheets (.csv), or JSON logs. Mark anything Private—it never leaves for your shareable story.</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-heading">
+            <svg class="bento-icon icon-magenta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" />
+              <path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" />
+            </svg>
+            <h3>GenAI uncovers the truth</h3>
+          </div>
+          <p>Gemini synthesizes patterns, turning points, and blind spots—every single claim is verified against verbatim quotes and paired with deterministic Jan–Dec coverage.</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-heading">
+            <svg class="bento-icon icon-iris" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <h3>Challenge, plan &amp; share</h3>
+          </div>
+          <p>Ask follow-up questions, push back on conclusions you disagree with, build a grounded 90-day plan, and turn public highlights into a 7-theme story.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Analyst Workspace -->
+    <section class="section container" id="workspace">
+      <div class="section-header">
+        <p class="eyebrow">Analyst Workspace</p>
+        <h2 class="section-title">Analyze your year, verify every insight</h2>
+        <p class="section-subtitle">Start with a built-in dataset or drop in your own files. Runs with Gemini when configured, or in transparent Demo Mode offline.</p>
+      </div>
+
+      <!-- Step 1: Data & Privacy -->
+      <div class="workspace-card">
+        <div class="ws-card-head">
+          <div>
+            <span class="ws-step-tag">Step 1 · Sources &amp; Privacy</span>
+            <h3>Your year’s artifacts</h3>
+          </div>
+          <div class="ws-preset-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="load-solo-btn">Load Solo Year</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="load-team-btn">Load Team Retro</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-sources-btn">Clear</button>
+          </div>
+        </div>
+
+        <div class="ws-controls-grid">
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" id="file-input" multiple accept=".md,.txt,.csv,.ics,.json" hidden />
+            <p class="drop-title">Drop <strong>.md, .txt, .ics, .csv, .json</strong> files here or <button type="button" class="link-btn" id="browse-files-btn">browse</button></p>
+            <p class="drop-sub">Files stay in your browser; private items are stripped before any shareable story.</p>
+          </div>
+
+          <div class="paste-box">
+            <div class="paste-row">
+              <input type="text" id="paste-title" class="field-input" placeholder="Note title (e.g. Q4-journal.md)" />
+              <select id="paste-type" class="field-input field-select">
+                <option value="journal">Journal</option>
+                <option value="calendar">Calendar</option>
+                <option value="csv">CSV</option>
+                <option value="retro">Retro</option>
+              </select>
+              <label class="private-check">
+                <input type="checkbox" id="paste-private" />
+                <span>Private</span>
+              </label>
+            </div>
+            <textarea id="paste-text" class="field-textarea" rows="3" placeholder="Paste journal entries, calendar notes, or CSV rows... Use [PRIVATE]...[/PRIVATE] or #private for inline redaction."></textarea>
+            <div class="paste-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="add-paste-btn">Add note</button>
+              <div class="color-picker-wrap">
+                <label for="brand-color-input">Story color</label>
+                <input type="color" id="brand-color-input" value="#7c3aed" class="field-color-sm" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sources-list" id="sources-list"></div>
+
+        <div class="ws-run-bar">
+          <div class="api-key-wrap">
+            <input type="password" id="gemini-key-input" class="field-input field-key" placeholder="Optional Gemini API key (session only)" autocomplete="off" />
+            <span class="mode-pill" id="mode-pill">Demo Mode ready</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="run-analysis-btn">
+            <span id="run-analysis-label">Analyze my year</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        <div class="pipeline-status" id="pipeline-status" hidden></div>
+      </div>
+
+      <!-- Step 2: Coverage & Insights -->
+      <div class="workspace-card" id="insights-panel">
+        <div class="ws-card-head">
+          <div>
+            <span class="ws-step-tag">Step 2 · Honest Reflection</span>
+            <h3>Coverage, Patterns, Turning Points &amp; Blind Spots</h3>
+          </div>
+          <span class="audit-pill" id="analysis-mode-badge">Pre-computed Solo Year</span>
+        </div>
+
+        <!-- Jan-Dec Coverage Strip -->
+        <div class="coverage-box">
+          <div class="coverage-head">
+            <span>Jan–Dec Evidence Coverage</span>
+            <span id="coverage-summary" class="coverage-meta"></span>
+          </div>
+          <div class="coverage-bars" id="coverage-bars"></div>
+        </div>
+
+        <!-- Overall Summary & Gaps -->
+        <div class="summary-banner" id="overall-summary"></div>
+        <div class="gaps-banner" id="evidence-gaps" hidden></div>
+
+        <!-- 3-Column Insights -->
+        <div class="insights-three-col">
+          <div class="insight-col">
+            <h4 class="insight-col-title label-blue">Patterns</h4>
+            <div class="insight-stack" id="patterns-list"></div>
+          </div>
+          <div class="insight-col">
+            <h4 class="insight-col-title label-magenta">Turning Points</h4>
+            <div class="insight-stack" id="turning-points-list"></div>
+          </div>
+          <div class="insight-col">
+            <h4 class="insight-col-title label-iris">Blind Spots</h4>
+            <div class="insight-stack" id="blind-spots-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 & 4: Ask & Challenge + 90-Day Plan -->
+      <div class="two-col-bento ws-split">
+        <div class="workspace-card ws-compact">
+          <span class="ws-step-tag">Step 3 · Ask &amp; Challenge</span>
+          <h3>Interrogate your year</h3>
+          <p class="ws-muted">Ask a grounded follow-up question, or challenge any pattern/blind spot above to reshape it.</p>
+          <div class="qa-thread" id="qa-thread"></div>
+          <form class="qa-form" id="qa-form">
+            <input type="text" id="qa-input" class="field-input" placeholder="e.g. Why did March and October cause burnout?" />
+            <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+          </form>
+        </div>
+
+        <div class="workspace-card ws-compact">
+          <div class="ws-card-head">
+            <div>
+              <span class="ws-step-tag">Step 4 · Year-Ahead Plan</span>
+              <h3>90-Day Grounded Plan</h3>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="regen-plan-btn">Refresh plan</button>
+          </div>
+          <div class="dirty-banner" id="plan-dirty-banner" hidden>Insights changed—refresh to sync your 90-day plan.</div>
+          <div class="plan-list" id="plan-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 5: Themes & Privacy-Safe Shareable Story -->
+    <section class="section container" id="themes">
+      <div class="section-header">
+        <p class="eyebrow">Step 5 · Privacy-Safe Story</p>
+        <h2 class="section-title">Seven looks, zero private data</h2>
+        <p class="section-subtitle">Private files, <code>[PRIVATE]</code> blocks, and <code>#private</code> lines are deterministically stripped before your story is built. Tap any theme to watch or download.</p>
+      </div>
+
+      <div class="privacy-audit-bar">
+        <span class="privacy-shield" id="privacy-audit-badge">0 bytes of private data sent · 1 private source excluded</span>
+        <div class="story-bar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="open-story-from-themes">Watch full story</button>
+          <button type="button" class="btn btn-primary btn-sm" id="download-card-btn">Download summary card (PNG)</button>
+        </div>
+      </div>
+
+      <div class="themes-grid" id="themes-grid"></div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section class="section container" id="faqs">
+      <div class="section-header">
+        <h2 class="section-title">FAQs</h2>
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section container">
+      <div class="bottom-cta-card">
+        <div class="season-pill">Honest reflection, verified by quotes</div>
+        <h2 class="bottom-cta-title">See your year clearly</h2>
+        <p class="bottom-cta-sub">Drop in your journals, calendar exports, and CSVs—uncover patterns, challenge conclusions, and export a story worth sharing.</p>
+        <a href="#workspace" class="btn btn-primary">
+          <span>Analyze your year</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand-logo" href="#top">
+        <span class="brand-word">reflection</span>
+        <svg class="brand-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+        </svg>
+      </a>
+      <p class="footer-note">REFLECTION · GenAI Year-in-Review Analyst · Verifiable quotes &amp; deterministic privacy redaction.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#how-it-works">How it works</a>
+        <a href="#workspace">Analyst</a>
+        <a href="#themes">Themes</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Full Story Modal -->
+  <div class="modal-backdrop" id="story-modal" hidden>
+    <div class="modal-story-shell" role="dialog" aria-modal="true" aria-label="Interactive year-in-review story">
+      <div class="modal-topbar">
+        <div class="modal-theme-pills" id="modal-theme-pills"></div>
+        <div class="modal-controls">
+          <button type="button" class="modal-icon-btn" id="modal-play-toggle">Pause</button>
+          <button type="button" class="modal-icon-btn" id="modal-close">Close</button>
+        </div>
+      </div>
+      <div class="modal-phone-frame">
+        <div class="progress-bars" id="modal-progress"></div>
+        <div class="demo-badge" id="modal-story-badge">PRIVACY FILTERED</div>
+        <div class="player-stage" id="modal-stage"></div>
+        <div class="player-tap-prev" id="modal-prev" title="Previous slide"></div>
+        <div class="player-tap-next" id="modal-next" title="Next slide"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Evidence & Challenge Drawer -->
+  <div class="drawer-backdrop" id="evidence-drawer" hidden>
+    <aside class="evidence-drawer" role="dialog" aria-modal="true" aria-label="Insight evidence and challenge">
+      <div class="drawer-head">
+        <div>
+          <span class="ws-step-tag" id="drawer-kind">Pattern</span>
+          <h3 id="drawer-title">Insight Title</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="drawer-close">Close</button>
+      </div>
+      <p class="drawer-insight" id="drawer-insight"></p>
+      <div class="drawer-section">
+        <h4>Verbatim Quotes</h4>
+        <div class="quotes-list" id="drawer-quotes"></div>
+      </div>
+      <form class="drawer-section" id="challenge-form">
+        <h4>Challenge or Reshape</h4>
+        <textarea id="challenge-input" class="field-textarea" rows="3" placeholder="Push back or add context (e.g. 'October wasn't burnout—it was a deliberate sprint before travel')"></textarea>
+        <button type="submit" class="btn btn-primary btn-sm" id="challenge-submit">Reshape conclusion</button>
+      </form>
+    </aside>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

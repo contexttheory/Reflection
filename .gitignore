@@ -1,0 +1,8 @@
+._*
+.DS_Store
+node_modules/
+.env
+.env.*
+.vercel/
+__pycache__/
+*.pyc
