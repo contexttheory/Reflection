@@ -73,8 +73,10 @@ function isOriginAllowed(req) {
     if (allowed.includes(origin)) return true;
   }
 
-  const host = req.headers?.host;
-  if (host) {
+  const hosts = [req.headers?.host, req.headers?.["x-forwarded-host"]]
+    .filter(Boolean)
+    .map((h) => String(h).split(",")[0].trim());
+  for (const host of hosts) {
     if (origin === `https://${host}` || origin === `http://${host}`) {
       return true;
     }

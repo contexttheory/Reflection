@@ -612,7 +612,7 @@ document.getElementById("run-analysis-btn").addEventListener("click", async () =
       state.story = await generateShareableStory(key, pub.publicSources, state.plan, state.themeId);
     } catch {}
     statusEl.textContent = "Analysis complete—every insight verified against your sources.";
-  } catch {
+  } catch (err) {
     const sampleKey = detectSampleKey(state.sources);
     if (sampleKey && DEMO_RESULTS[sampleKey]) {
       state.analysis = structuredClone(DEMO_RESULTS[sampleKey].analysis);
@@ -625,7 +625,8 @@ document.getElementById("run-analysis-btn").addEventListener("click", async () =
       state.story = { headline: "Your Custom Year", archetype: "The Reflective Builder", highlights: state.analysis.patterns.map(p => p.title) };
       state.modeLabel = "Demo Mode (Structural Preview)";
     }
-    statusEl.textContent = "Running in offline Demo Mode (add a Gemini API key or set GEMINI_API_KEY on server for live synthesis).";
+    const reason = err?.message ? ` (${err.message})` : "";
+    statusEl.textContent = `Running in offline Demo Mode${reason}.`;
   }
   state.planDirty = false;
   renderAnalysis();
@@ -873,7 +874,18 @@ themeToggle.addEventListener("click", () => {
   themeToggle.setAttribute("aria-label", next === "dark" ? "Switch to light mode" : "Switch to dark mode");
 });
 
-// Initial Render
+// Initial Render & Server Health Check
 renderSources();
 renderAnalysis();
 heroPlayer.start(0);
+
+if (!getApiKey()) {
+  fetch("/api/gemini")
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      if (data?.configured) {
+        document.getElementById("mode-pill").textContent = "Server Gemini active";
+      }
+    })
+    .catch(() => {});
+}
