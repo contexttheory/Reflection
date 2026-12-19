@@ -12,7 +12,7 @@ import { validateAnalysis } from "../src/validate.js";
 import { verifyQuotes } from "../src/verify.js";
 
 test("(a) parsers: handle BOM, CRLF, quoted CSV newlines, folded ICS lines, and empty input", () => {
-  const csv = '\uFEFFdate,note,amount\r\n"2026-03-01","Lunch, coffee\nand snack",18\r\n2026-04-02,Book\r\n';
+  const csv = '\uFEFFdate,note,amount\r\n"2027-03-01","Lunch, coffee\nand snack",18\r\n2027-04-02,Book\r\n';
   const rows = parseCsvRows(csv);
   assert.equal(rows.length, 3);
   assert.equal(rows[1][1], "Lunch, coffee\nand snack");
@@ -24,14 +24,14 @@ test("(a) parsers: handle BOM, CRLF, quoted CSV newlines, folded ICS lines, and 
   const ics = [
     "BEGIN:VCALENDAR",
     "BEGIN:VEVENT",
-    "DTSTART;VALUE=DATE:20260504",
+    "DTSTART;VALUE=DATE:20270504",
     "SUMMARY:All-day offsite",
     "DESCRIPTION:Line one",
     "  and folded line two",
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
-  assert.match(summarizeIcs(ics), /\[20260504\] All-day offsite — Line one and folded line two/);
+  assert.match(summarizeIcs(ics), /\[20270504\] All-day offsite — Line one and folded line two/);
 
   assert.equal(summarizeJson("{bad json"), "{bad json");
   assert.equal(validateFile({ name: "huge.txt", size: 3 * 1024 * 1024 }).ok, false);
@@ -42,7 +42,7 @@ test("(b) verifyQuotes: rejects fabricated quotes and accepts normalized verbati
     {
       id: "r1",
       source: "journal.md",
-      date: "2026-04-09",
+      date: "2027-04-09",
       month: "Apr",
       text: 'Apr 09: Cut scope in half — talked to "5 real users" and it worked!',
     },
@@ -162,7 +162,7 @@ test("(e) end-to-end state flow: load demo -> facts -> challenge diff -> plan st
   const { publicSources, excludedSourcesCount } = filterPublicSources(sources);
   assert.equal(excludedSourcesCount, 1);
   const storyPrompt = formatSourcesForPrompt(publicSources);
-  assert.doesNotMatch(storyPrompt, /\$145k day job salary/);
+  assert.doesNotMatch(storyPrompt, /\₹24L day job salary/);
   assert.doesNotMatch(storyPrompt, /credit card bill/);
 });
 
@@ -171,7 +171,7 @@ test("(f) verifyQuotes: curly quotes, double spaces, markdown formatting, and el
     {
       id: "r1",
       source: "journal.md",
-      date: "2026-04-09",
+      date: "2027-04-09",
       month: "Apr",
       text: "Apr 09: **Cut scope** in half and talked to \"5 real users\" today.",
     },
@@ -191,8 +191,8 @@ test("(f) verifyQuotes: curly quotes, double spaces, markdown formatting, and el
 });
 
 test("(g) smart chunking: 500K+ char input produces Analyzed X of Y notice with zero silent truncation", () => {
-  const bigLine = "2026-05-10: Worked on product launch and customer interviews. ";
-  const hugeText = Array.from({ length: 8500 }, (_, i) => `2026-05-10: Entry ${i} ${bigLine}`).join("\n");
+  const bigLine = "2027-05-10: Worked on product launch and customer interviews. ";
+  const hugeText = Array.from({ length: 8500 }, (_, i) => `2027-05-10: Entry ${i} ${bigLine}`).join("\n");
   assert.ok(hugeText.length > 500_000);
 
   const src = normalizeSource({ id: "big1", title: "huge-log.md", type: "journal", rawText: hugeText });

@@ -93,7 +93,7 @@ export function normalizeRecords(sources = []) {
       if (rows.length <= 1) continue;
       const headers = rows[0].map((h) => h.toLowerCase());
       const catIdx = headers.findIndex((h) => h.includes("cat") || h.includes("type"));
-      const amtIdx = headers.findIndex((h) => h.includes("amount") || h.includes("cost") || h.includes("usd") || h.includes("spend"));
+      const amtIdx = headers.findIndex((h) => h.includes("amount") || h.includes("cost") || h.includes("inr") || h.includes("spend"));
 
       for (let i = 1; i < rows.length; i += 1) {
         const row = rows[i];

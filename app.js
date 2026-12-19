@@ -123,7 +123,7 @@ function buildStorySlides() {
   const firstPattern = state.analysis?.patterns?.[0];
   const firstTurning = state.analysis?.turningPoints?.[0];
   const firstBlind = state.analysis?.blindSpots?.[0];
-  const headline = state.story?.headline || "Your 2026 in Review";
+  const headline = state.story?.headline || "Your 2027 in Review";
   const highlights = state.story?.highlights || [
     firstPattern?.title || "Patterns uncovered",
     firstTurning?.title || "Key turning point",
@@ -153,7 +153,7 @@ function buildStorySlides() {
     },
     {
       kind: "summary",
-      title: "2026\nRecap.",
+      title: "2027\nRecap.",
       archetype,
       stats: [
         { label: "Months", value: `${activeMonths}/12` },
@@ -173,7 +173,7 @@ function renderSlideHTML(slide, slideIdx, themeId, brandColor) {
       <div class="yc-slide" style="background:${colors.bg};color:${colors.ink};font-family:${colors.font};justify-content:center;">
         <div style="background:#fff;color:#0b0b0f;padding:6cqw 5cqw;border-radius:1.5cqw;box-shadow:0 12px 30px rgba(0,0,0,0.2);">
           <div style="text-align:center;font-size:5.6cqw;font-weight:700;letter-spacing:0.06em;border-bottom:1px dashed #999;padding-bottom:3cqw;">REFLECTION</div>
-          <div style="font-size:3cqw;margin:2.5cqw 0;opacity:0.7;">2026 · ${escapeHtml(slide.archetype).toUpperCase()}</div>
+          <div style="font-size:3cqw;margin:2.5cqw 0;opacity:0.7;">2027 · ${escapeHtml(slide.archetype).toUpperCase()}</div>
           <div style="border-top:1px dashed #999;border-bottom:1px dashed #999;padding:3cqw 0;display:flex;flex-direction:column;gap:2cqw;font-size:3.5cqw;">
             ${slide.stats.map(s => `<div style="display:flex;justify-content:space-between;"><span>${escapeHtml(s.label).toUpperCase()}</span><strong>${escapeHtml(s.value)}</strong></div>`).join("")}
           </div>
@@ -189,7 +189,7 @@ function renderSlideHTML(slide, slideIdx, themeId, brandColor) {
     bodyHTML = `
       <div style="position:relative;z-index:2;display:flex;align-items:center;gap:2.5cqw;font-size:3.4cqw;font-weight:700;">
         <span style="width:7cqw;height:7cqw;border-radius:2cqw;background:${colors.ink};color:${colors.bg};display:grid;place-items:center;">R</span>
-        <span>REFLECTION · 2026</span>
+        <span>REFLECTION · 2027</span>
       </div>
       <div style="position:relative;z-index:2;margin-block:auto;">
         <div style="font-size:11.5cqw;font-weight:800;line-height:0.98;letter-spacing:-0.04em;">${escapeHtml(slide.title)}</div>
@@ -242,7 +242,7 @@ function renderSlideHTML(slide, slideIdx, themeId, brandColor) {
     bodyHTML = `
       <div style="position:relative;z-index:2;display:flex;align-items:center;gap:2.5cqw;font-size:3.4cqw;font-weight:700;">
         <span style="width:7cqw;height:7cqw;border-radius:2cqw;background:${colors.ink};color:${colors.bg};display:grid;place-items:center;">R</span>
-        <span>REFLECTION · 2026</span>
+        <span>REFLECTION · 2027</span>
       </div>
       <div style="position:relative;z-index:2;">
         <div style="font-size:12cqw;font-weight:800;line-height:0.95;white-space:pre-line;">${escapeHtml(slide.title)}</div>
@@ -817,9 +817,9 @@ document.getElementById("download-card-btn").addEventListener("click", () => {
   ctx.fill();
   ctx.fillStyle = colors.ink;
   ctx.font = "bold 44px Inter, sans-serif";
-  ctx.fillText("REFLECTION · 2026", 96, 160);
+  ctx.fillText("REFLECTION · 2027", 96, 160);
   ctx.font = "800 132px Inter, sans-serif";
-  ctx.fillText("2026", 96, 540);
+  ctx.fillText("2027", 96, 540);
   ctx.fillText("Recap.", 96, 680);
   ctx.font = "bold 42px Inter, sans-serif";
   ctx.fillText(summary.archetype, 96, 800);
@@ -839,7 +839,7 @@ document.getElementById("download-card-btn").addEventListener("click", () => {
   ctx.font = "500 30px Inter, sans-serif";
   ctx.fillText("0 bytes of private data included", 96, 1780);
   const link = document.createElement("a");
-  link.download = `reflection-2026-${state.themeId}.png`;
+  link.download = `reflection-2027-${state.themeId}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
 });

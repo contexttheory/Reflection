@@ -300,7 +300,7 @@ STRICT RULES:
       "id": "p1",
       "title": "Specific pattern title",
       "insight": "Concrete explanation naming months/sources/Facts Table numbers",
-      "factsNumber": "e.g., Mar: $420 takeout, 2 workouts",
+      "factsNumber": "e.g., Mar: ₹35,000 takeout, 2 workouts",
       "confidence": "high" | "medium" | "thin",
       "missingToResolve": "Optional: what file/month would resolve if thin",
       "evidence": [{ "record_id": "r1", "source": "filename", "date": "date", "quote": "exact verified quote" }]
@@ -311,7 +311,7 @@ STRICT RULES:
       "id": "t1",
       "title": "Specific turning point title",
       "insight": "What shifted, naming exact month/event/source",
-      "factsNumber": "e.g., Apr: $49/mo first customer",
+      "factsNumber": "e.g., Apr: ₹4,000/mo first customer",
       "confidence": "high" | "medium" | "thin",
       "missingToResolve": "",
       "evidence": [{ "record_id": "r2", "source": "filename", "date": "date", "quote": "exact verified quote" }]

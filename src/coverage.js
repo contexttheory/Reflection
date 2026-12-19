@@ -39,12 +39,12 @@ function mapSourceCategory(src) {
 export function extractMonthsFromLine(line) {
   const found = new Set();
 
-  // 1. ISO dates: 2026-01-15 or 2026-01
+  // 1. ISO dates: 2027-01-15 or 2027-01
   for (const m of line.matchAll(/\b\d{4}-(0[1-9]|1[0-2])(?:-\d{2})?\b/g)) {
     found.add(Number(m[1]) - 1);
   }
 
-  // 2. Compact ICS dates: 20260210T100000Z or 20260210
+  // 2. Compact ICS dates: 20270210T100000Z or 20270210
   for (const m of line.matchAll(/\b\d{4}(0[1-9]|1[0-2])\d{2}(?:T\d{6}Z?)?\b/g)) {
     found.add(Number(m[1]) - 1);
   }
